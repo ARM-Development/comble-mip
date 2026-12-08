@@ -725,12 +725,25 @@ def load_sims_3d(path,var_vec_3d,t_shift = 0,keyword='',subfolder='',ignore='pla
                 print('...adjusting x and y values')
                 ncdata['x'] = ncdata['x'] - 50
                 ncdata['y'] = ncdata['y'] - 50
+                
+            if 'scale' in NCFILES_STR[count]:
+                print('...adjusting x and y values')
+                ncdata['x'] = ncdata['x'] - 12850
+                ncdata['y'] = ncdata['y'] - 12850
+                ncdata = ncdata.drop(['lon','lat'])
             
             ## scan for unconventional height variables
             if 'zf' in ncdata.keys():
                 print('Finding "zf" instead of "height"')
+                ## first check if other height variable already
+                if 'height' in ncdata.keys():
+                    ncdata = ncdata.drop('height')
                 ncdata = ncdata.rename({'zf': 'height'})
             
+            ## scale has different heights - for now using simply replace
+            if 'scale' in NCFILES_STR[count]:
+                ncdata['height'] = [10., 32.5, 60., 92.5, 130., 170., 210., 250., 290., 330., 370., 410., 450., 490., 530., 570., 610., 650., 690., 730., 770., 810., 850., 890., 930., 970., 1010., 1050., 1090., 1130., 1170., 1210., 1250., 1290., 1330., 1370., 1410., 1450., 1490., 1530., 1570., 1610., 1650., 1690., 1730., 1770., 1810., 1850., 1890., 1930., 1970., 2010., 2050., 2090., 2130., 2170., 2210., 2250., 2290., 2330., 2370., 2410., 2450., 2490., 2530., 2570., 2610., 2650., 2690., 2730., 2770., 2810., 2850., 2890., 2930., 2970., 3010., 3050., 3090., 3130., 3170., 3210., 3250., 3290., 3330., 3370., 3410., 3450., 3490., 3530., 3570., 3610., 3650., 3690., 3730., 3770., 3810., 3850., 3890., 3930., 3970., 4010., 4050., 4090., 4130., 4170., 4210., 4250., 4290., 4330., 4370., 4410., 4450., 4490., 4530., 4570., 4610., 4650., 4690., 4730., 4770., 4810., 4850., 4890., 4930., 4970., 5010., 5050., 5090., 5130., 5170., 5210., 5250., 5290., 5330., 5370., 5410., 5450., 5490., 5530., 5580., 5650., 5730., 5810., 5890., 5970., 6050., 6130., 6210., 6290., 6370., 6450., 6530., 6610., 6690., 6770., 6850., 6920., 6975.]
+                
             ## scan for times
             if len(times)>0:
                 tprop = []
