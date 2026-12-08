@@ -503,6 +503,7 @@
  
 <span class="c1">## select simulations to plot</span>
 <span class="n">sim_keyword</span> <span class="o">=</span> <span class="s1">'dx100_ProgNa.'</span>  
+<span class="n">sim_keyword2</span> <span class="o">=</span> <span class="s1">'dx100_ProgNa_'</span>  
 </pre></div>
 </div>
 </div>
@@ -558,21 +559,24 @@ KAZR (Kollias): here using auxiliary field to estimate cloud-top temperature
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## load all simulations located in subfolders of the given directory</span>
 <span class="n">var_vec_1d</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'hfss'</span><span class="p">,</span><span class="s1">'hfls'</span><span class="p">,</span><span class="s1">'ts'</span><span class="p">]</span> <span class="c1"># variables with ERA5 (longer time axis)</span>
 <span class="n">var_vec_2d</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'theta'</span><span class="p">,</span><span class="s1">'qv'</span><span class="p">,</span><span class="s1">'ua'</span><span class="p">,</span><span class="s1">'va'</span><span class="p">]</span>
-<span class="n">df_col_1d</span><span class="p">,</span><span class="n">df_col_2d</span> <span class="o">=</span> <span class="n">load_sims</span><span class="p">(</span><span class="s1">'../../output_les/'</span><span class="p">,</span><span class="n">var_vec_1d</span><span class="p">,</span><span class="n">var_vec_2d</span><span class="p">,</span><span class="n">t_shift</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span><span class="n">keyword</span><span class="o">=</span><span class="n">sim_keyword</span><span class="p">,</span><span class="n">subfolder</span><span class="o">=</span><span class="s1">'sand'</span><span class="p">)</span> <span class="c1">#,ignore='ICON')</span>
+<span class="n">df_col_1d</span><span class="p">,</span><span class="n">df_col_2d</span> <span class="o">=</span> <span class="n">load_sims</span><span class="p">(</span><span class="s1">'../../output_les/'</span><span class="p">,</span><span class="n">var_vec_1d</span><span class="p">,</span><span class="n">var_vec_2d</span><span class="p">,</span><span class="n">t_shift</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span><span class="n">keyword</span><span class="o">=</span><span class="n">sim_keyword</span><span class="p">,</span><span class="n">subfolder</span><span class="o">=</span><span class="s1">'sand'</span><span class="p">)</span> 
+<span class="n">df_col_1d_2</span><span class="p">,</span><span class="n">df_col_2d_2</span> <span class="o">=</span> <span class="n">load_sims</span><span class="p">(</span><span class="s1">'../../output_les/'</span><span class="p">,</span><span class="n">var_vec_1d</span><span class="p">,</span><span class="n">var_vec_2d</span><span class="p">,</span><span class="n">t_shift</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span><span class="n">keyword</span><span class="o">=</span><span class="n">sim_keyword2</span><span class="p">,</span><span class="n">subfolder</span><span class="o">=</span><span class="s1">'staged'</span><span class="p">)</span> 
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loading variables: f(time)
 ../../output_les/dharma/sandbox/DHARMA_Lx25_dx100_ProgNa.nc
-../../output_les/icon/sandbox/ICON_Lx25_dx100_ProgNa.nc
 ../../output_les/DALES/sandbox/DALES_Lx25_dx100_ProgNa.nc
 ../../output_les/uclales-salsa/sandbox/UCLALES-SALSA_Lx25_dx100_ProgNa.nc
 Loading variables: f(time,height)
 ../../output_les/dharma/sandbox/DHARMA_Lx25_dx100_ProgNa.nc
-../../output_les/icon/sandbox/ICON_Lx25_dx100_ProgNa.nc
 ../../output_les/DALES/sandbox/DALES_Lx25_dx100_ProgNa.nc
 ../../output_les/uclales-salsa/sandbox/UCLALES-SALSA_Lx25_dx100_ProgNa.nc
+Loading variables: f(time)
+../../output_les/icon/staged/ICON_Lx25_dx100_ProgNa_alt.nc
+Loading variables: f(time,height)
+../../output_les/icon/staged/ICON_Lx25_dx100_ProgNa_alt.nc
 </pre></div>
 </div>
 </div>
@@ -580,7 +584,7 @@ Loading variables: f(time,height)
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## plot variables that have only time dependence</span>
-<span class="n">plot_1d</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df_col_1d</span><span class="p">,</span><span class="n">era5_1d</span><span class="p">,</span><span class="n">carra_dat</span><span class="p">,</span><span class="n">srfflux_dat</span><span class="p">]),</span><span class="n">var_vec_1d</span><span class="p">)</span>
+<span class="n">plot_1d</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df_col_1d</span><span class="p">,</span><span class="n">df_col_1d_2</span><span class="p">,</span><span class="n">era5_1d</span><span class="p">,</span><span class="n">carra_dat</span><span class="p">,</span><span class="n">srfflux_dat</span><span class="p">]),</span><span class="n">var_vec_1d</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -591,7 +595,7 @@ Loading variables: f(time,height)
   maxy = np.nanmax(masked_verts[..., 1])
 </pre></div>
 </div>
-<img alt="../../_images/c093989652d00f38e7e5214e2d70ec63e40ced8498ccf61ff91aa2df0099bbc0.png" src="../../_images/c093989652d00f38e7e5214e2d70ec63e40ced8498ccf61ff91aa2df0099bbc0.png" />
+<img alt="../../_images/2ee8c43796a2c1d3ffa1fdc6544c026ae8fb3aa797ede86c76299a7b78e6cbcf.png" src="../../_images/2ee8c43796a2c1d3ffa1fdc6544c026ae8fb3aa797ede86c76299a7b78e6cbcf.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -650,7 +654,7 @@ uclales-salsa/sandbox/UCLALES-SALSA_Lx25_dx100_ProgNa.nc
 <span class="c1">#plot_2d(df_col_2d,var_vec_2d,[0,3,6,9,12,15,18],z_max=6000)</span>
 
 <span class="c1">## example where ERA5 and radiosonde are included</span>
-<span class="n">plot_2d</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df_col_2d</span><span class="p">,</span><span class="n">era5_2d</span><span class="p">,</span><span class="n">rs_dat</span><span class="p">,</span><span class="n">aeri_dat</span><span class="p">]),</span><span class="n">var_vec</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'ta'</span><span class="p">,</span><span class="s1">'theta'</span><span class="p">,</span><span class="s1">'qv'</span><span class="p">,</span><span class="s1">'ws'</span><span class="p">,</span><span class="s1">'wd'</span><span class="p">],</span><span class="n">times</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">18</span><span class="p">],</span><span class="n">z_max</span><span class="o">=</span><span class="mi">6000</span><span class="p">)</span>
+<span class="n">plot_2d</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">df_col_2d</span><span class="p">,</span><span class="n">df_col_2d_2</span><span class="p">,</span><span class="n">era5_2d</span><span class="p">,</span><span class="n">rs_dat</span><span class="p">,</span><span class="n">aeri_dat</span><span class="p">]),</span><span class="n">var_vec</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'ta'</span><span class="p">,</span><span class="s1">'theta'</span><span class="p">,</span><span class="s1">'qv'</span><span class="p">,</span><span class="s1">'ws'</span><span class="p">,</span><span class="s1">'wd'</span><span class="p">],</span><span class="n">times</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">1.5</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">8</span><span class="p">,</span><span class="mi">18</span><span class="p">],</span><span class="n">z_max</span><span class="o">=</span><span class="mi">6000</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -660,7 +664,7 @@ Computing wind direction
 temporal averaging over 1.0 h interval
 </pre></div>
 </div>
-<img alt="../../_images/e625b8ffe929d43edeb2ea8cbdd8a048b1e5f45a5c089ff558d7183e4267cd7f.png" src="../../_images/e625b8ffe929d43edeb2ea8cbdd8a048b1e5f45a5c089ff558d7183e4267cd7f.png" />
+<img alt="../../_images/95a89ed2626014e5cdfc6b11c0a0daae08412c369154e9ee7505fb4bcaa1267f.png" src="../../_images/95a89ed2626014e5cdfc6b11c0a0daae08412c369154e9ee7505fb4bcaa1267f.png" />
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 1000x600 with 0 Axes&gt;
 </pre></div>
 </div>

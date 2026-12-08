@@ -504,7 +504,7 @@
 
 <span class="c1">## select LES run(s) of interest</span>
 <span class="n">sim_keyword</span> <span class="o">=</span> <span class="s1">'DHARMA_Lx25_dx100_FixN_3D'</span>  
-<span class="n">sim_keyword</span> <span class="o">=</span> <span class="s1">'FixN_3D'</span>  
+<span class="n">sim_keyword</span> <span class="o">=</span> <span class="s1">'FixN_3'</span>  
 
 <span class="c1">## select specfic time</span>
 <span class="n">time_vec</span> <span class="o">=</span> <span class="p">[</span><span class="mf">18.0</span><span class="p">]</span>
@@ -545,28 +545,20 @@
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Loading variables: f(time,height,x,y)
+/data/project/comble-mip/output_les/scale-sdm/scale-sn14_Lx25_dx100_FixN_3d.nc
+...adjusting x and y values
+Finding "zf" instead of "height"
+No field for na
+No field for tend_cond
+No field for tend_dep
+No field for tend_rim
 /data/project/comble-mip/output_les/dharma/DHARMA_Lx25_dx100_FixN_3D.nc
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ERROR 1: PROJ: proj_create_from_database: Open of /opt/conda/share/proj failed
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>No field for na
-No field for vmlc
-No field for vmlr
-No field for vmic
-No field for vmis
-No field for vmig
+No field for na
 /data/project/comble-mip/output_les/uclales-salsa/UCLALES-SALSA_Lx25_dx100_FixN_3D.nc
 ...adjusting x and y values
 Finding "zf" instead of "height"
 NaN values in na
 NaN values in nlc
-NaN values in vmlc
-NaN values in vmlr
-NaN values in vmic
-NaN values in vmis
-NaN values in vmig
 </pre></div>
 </div>
 </div>
@@ -583,32 +575,27 @@ NaN values in vmig
   fig, axs = plt.subplots(
 </pre></div>
 </div>
-<img alt="../../_images/d597195550a5f47c610965f313d4cf7c2f49076415b05858ee4a20c6b363ed32.png" src="../../_images/d597195550a5f47c610965f313d4cf7c2f49076415b05858ee4a20c6b363ed32.png" />
-<img alt="../../_images/bfebb76f547f5ffca603b39980d3236324eb3524179578f6ff52bd9a9a7c9960.png" src="../../_images/bfebb76f547f5ffca603b39980d3236324eb3524179578f6ff52bd9a9a7c9960.png" />
-<img alt="../../_images/3387f6c08d7782e7290482bcae0933d1a43eade65f97cc19ef12db1ca484d350.png" src="../../_images/3387f6c08d7782e7290482bcae0933d1a43eade65f97cc19ef12db1ca484d350.png" />
-<img alt="../../_images/5043dfd2ed9f42c64781861b8dd2371b05a544e148f50b3b336739a89b8db57b.png" src="../../_images/5043dfd2ed9f42c64781861b8dd2371b05a544e148f50b3b336739a89b8db57b.png" />
-<img alt="../../_images/bac58d946b4a3768f7bfe836805555ef501165666b31a1e623676e6b1eca5050.png" src="../../_images/bac58d946b4a3768f7bfe836805555ef501165666b31a1e623676e6b1eca5050.png" />
-<img alt="../../_images/854d202acf2ddac169bde4cbd63a8e0d66a45d3d11531529a9f522183f22e8de.png" src="../../_images/854d202acf2ddac169bde4cbd63a8e0d66a45d3d11531529a9f522183f22e8de.png" />
-<img alt="../../_images/03a00c84d536b83af11354ece8ff69e42b165cc0a96f1c2d96ae5abaa77fac3c.png" src="../../_images/03a00c84d536b83af11354ece8ff69e42b165cc0a96f1c2d96ae5abaa77fac3c.png" />
-<img alt="../../_images/c5e618ba78e8de638ea7ffb5c737c9e75b1d155e7963694a17aad56f8b497e8d.png" src="../../_images/c5e618ba78e8de638ea7ffb5c737c9e75b1d155e7963694a17aad56f8b497e8d.png" />
-<img alt="../../_images/8b8b6a1e854b7c9d2c4b2bb077f5eeb8185df541cc41bfc56c90d99697b59782.png" src="../../_images/8b8b6a1e854b7c9d2c4b2bb077f5eeb8185df541cc41bfc56c90d99697b59782.png" />
-<img alt="../../_images/411f0e1ec1d189247783449e260920a30f6ae14886fa6cb265b91ff06704d069.png" src="../../_images/411f0e1ec1d189247783449e260920a30f6ae14886fa6cb265b91ff06704d069.png" />
-<img alt="../../_images/8e81761578e683f6fd27f54e83e8b83f7ec4e1553a81efbc4725108eb7c64064.png" src="../../_images/8e81761578e683f6fd27f54e83e8b83f7ec4e1553a81efbc4725108eb7c64064.png" />
-<img alt="../../_images/a428bb4628d3f2b379d8a356820142bc03e27a421d964f15040cb2929b4b5eec.png" src="../../_images/a428bb4628d3f2b379d8a356820142bc03e27a421d964f15040cb2929b4b5eec.png" />
-<img alt="../../_images/f78cbeec487d9100b23574d572c38089cf27ba9d168ee95a98cc620a054a8d52.png" src="../../_images/f78cbeec487d9100b23574d572c38089cf27ba9d168ee95a98cc620a054a8d52.png" />
-<img alt="../../_images/a7b7aaa0ac7adb2a8cb04c9d881e05b6c1358db620303e1f20eccd7f330b6710.png" src="../../_images/a7b7aaa0ac7adb2a8cb04c9d881e05b6c1358db620303e1f20eccd7f330b6710.png" />
-<img alt="../../_images/c8cbd36a2746a39c9f109fc583fd6bd76bd70d0aceb06ea239960b2d18ff3717.png" src="../../_images/c8cbd36a2746a39c9f109fc583fd6bd76bd70d0aceb06ea239960b2d18ff3717.png" />
-<img alt="../../_images/1a47b49172d66555af2f87162426a082166ee87dc78cc3136e7a8c67d7b4c592.png" src="../../_images/1a47b49172d66555af2f87162426a082166ee87dc78cc3136e7a8c67d7b4c592.png" />
-<img alt="../../_images/0b108a785d2d313b318b180949037368fcf55c3a335cc60d72b55837085712bf.png" src="../../_images/0b108a785d2d313b318b180949037368fcf55c3a335cc60d72b55837085712bf.png" />
-<img alt="../../_images/276ea63bad9cefbfd2bb9ad01d40b145bc2d1dda15572a762c754077b6200033.png" src="../../_images/276ea63bad9cefbfd2bb9ad01d40b145bc2d1dda15572a762c754077b6200033.png" />
-<img alt="../../_images/42c71e73784c14ff150ec5ba260d98ccef9ca95fe4560bea594d21a10d3924eb.png" src="../../_images/42c71e73784c14ff150ec5ba260d98ccef9ca95fe4560bea594d21a10d3924eb.png" />
-<img alt="../../_images/062c7eea6301cca2b3e806d155554db86bc0d674e56f374d76e72257db8e0f9b.png" src="../../_images/062c7eea6301cca2b3e806d155554db86bc0d674e56f374d76e72257db8e0f9b.png" />
-<img alt="../../_images/7694fb479ded27ce1e51b49dfd2912b557bf35de976c726a01d47a5d1c83466c.png" src="../../_images/7694fb479ded27ce1e51b49dfd2912b557bf35de976c726a01d47a5d1c83466c.png" />
-<img alt="../../_images/50f3b7f7f75bb5beb18e387103a4a3260267ff74ac031d87ba5a2158551527f9.png" src="../../_images/50f3b7f7f75bb5beb18e387103a4a3260267ff74ac031d87ba5a2158551527f9.png" />
-<img alt="../../_images/ecedc11e73fbfeed8f591ffe0fb51ef3ceb4a99e86a6d281a9198fe2770ebdc9.png" src="../../_images/ecedc11e73fbfeed8f591ffe0fb51ef3ceb4a99e86a6d281a9198fe2770ebdc9.png" />
-<img alt="../../_images/c8c935aa57a3020667011385446a2ce8b7ded8460533faaf8485e763b569e9a7.png" src="../../_images/c8c935aa57a3020667011385446a2ce8b7ded8460533faaf8485e763b569e9a7.png" />
-<img alt="../../_images/d23fe8ad8d04348bb337fd09214c88e6567799a8d33c99609b2d5806c314ce1e.png" src="../../_images/d23fe8ad8d04348bb337fd09214c88e6567799a8d33c99609b2d5806c314ce1e.png" />
-<img alt="../../_images/89d0635fd4be0ddd0b019cb1f6665ca9aac25f14e77160839c9969fb055a0775.png" src="../../_images/89d0635fd4be0ddd0b019cb1f6665ca9aac25f14e77160839c9969fb055a0775.png" />
+<img alt="../../_images/b72e3bf4462319c89c5eab2fbd02f717de8e7acf48a9a5b6a722933e0537e2c1.png" src="../../_images/b72e3bf4462319c89c5eab2fbd02f717de8e7acf48a9a5b6a722933e0537e2c1.png" />
+<img alt="../../_images/48b9aafcb24f9590a01e6ff3313b0a8911191252c6722d1375f317d3a2c9be51.png" src="../../_images/48b9aafcb24f9590a01e6ff3313b0a8911191252c6722d1375f317d3a2c9be51.png" />
+<img alt="../../_images/936f5972e3bcc6acc00b92db76a74ee906679432fbefe17544da30d89cf68826.png" src="../../_images/936f5972e3bcc6acc00b92db76a74ee906679432fbefe17544da30d89cf68826.png" />
+<img alt="../../_images/e421e3e8b1806bb861883d1b1f4e56b779e188aa65332a3b5e857bf4426e6097.png" src="../../_images/e421e3e8b1806bb861883d1b1f4e56b779e188aa65332a3b5e857bf4426e6097.png" />
+<img alt="../../_images/3ccd1f535281dd92ea9806f704092fff2f11ac87a30c2a9a73a17344c4b11d2d.png" src="../../_images/3ccd1f535281dd92ea9806f704092fff2f11ac87a30c2a9a73a17344c4b11d2d.png" />
+<img alt="../../_images/d61e1ac5a891809356e2b7fe567259223c8a64e74aab4f9b5772d08b12304b3c.png" src="../../_images/d61e1ac5a891809356e2b7fe567259223c8a64e74aab4f9b5772d08b12304b3c.png" />
+<img alt="../../_images/2749bb41ebe1423be13e2240d4e1b41ed54dc6cd7fd04aa1f6255eda290e3619.png" src="../../_images/2749bb41ebe1423be13e2240d4e1b41ed54dc6cd7fd04aa1f6255eda290e3619.png" />
+<img alt="../../_images/534e55228701fe3983e03aba557e1323866049ec7152ee5ca755541836354523.png" src="../../_images/534e55228701fe3983e03aba557e1323866049ec7152ee5ca755541836354523.png" />
+<img alt="../../_images/791d937aec2f437f4124cedc3e81346f68634630e339e2ba5f91b8a28bd0cbcc.png" src="../../_images/791d937aec2f437f4124cedc3e81346f68634630e339e2ba5f91b8a28bd0cbcc.png" />
+<img alt="../../_images/abb9224847afd3eb29ef311847c20ec2b3525d1c8be00c9c8c7bebc695b6e449.png" src="../../_images/abb9224847afd3eb29ef311847c20ec2b3525d1c8be00c9c8c7bebc695b6e449.png" />
+<img alt="../../_images/3d4095064422fbdbc34cc5bbed175ae7e039887a612619fa7f2e66b581a4a98c.png" src="../../_images/3d4095064422fbdbc34cc5bbed175ae7e039887a612619fa7f2e66b581a4a98c.png" />
+<img alt="../../_images/157c59693f44e586c3620157cc54b5e3e6c7ca83fc3422dea4d74fbf9d7dd3ce.png" src="../../_images/157c59693f44e586c3620157cc54b5e3e6c7ca83fc3422dea4d74fbf9d7dd3ce.png" />
+<img alt="../../_images/95ccfa2df0b0c9973cf090c7ae2611738bdf462ac298a5af0bbb7d71c58dd9dd.png" src="../../_images/95ccfa2df0b0c9973cf090c7ae2611738bdf462ac298a5af0bbb7d71c58dd9dd.png" />
+<img alt="../../_images/19ab30cdb39c5ac1362056e290242bc7a56e31c01628812c2f52344a302b0ec3.png" src="../../_images/19ab30cdb39c5ac1362056e290242bc7a56e31c01628812c2f52344a302b0ec3.png" />
+<img alt="../../_images/f9c8da9564b34cd60b5ee8550909aff7fc65b72bf90f95b4f7b3163d27b381b4.png" src="../../_images/f9c8da9564b34cd60b5ee8550909aff7fc65b72bf90f95b4f7b3163d27b381b4.png" />
+<img alt="../../_images/2f8d7b4207e81a6eb080cefcb925a32257fc110d7566a697798d9788155ec177.png" src="../../_images/2f8d7b4207e81a6eb080cefcb925a32257fc110d7566a697798d9788155ec177.png" />
+<img alt="../../_images/26b4dc3e3cd338998ae12e2870d71cca54f454ad33b9b8b466d749c976833984.png" src="../../_images/26b4dc3e3cd338998ae12e2870d71cca54f454ad33b9b8b466d749c976833984.png" />
+<img alt="../../_images/c694cf10dd5f093b756e90a9b6005f68e4594fb4f2091d61f33f65baad9270e9.png" src="../../_images/c694cf10dd5f093b756e90a9b6005f68e4594fb4f2091d61f33f65baad9270e9.png" />
+<img alt="../../_images/44bb141e30e1dfcb2a3a405ecaf617050a575df1f1cdf8624d8e8cc10631acc9.png" src="../../_images/44bb141e30e1dfcb2a3a405ecaf617050a575df1f1cdf8624d8e8cc10631acc9.png" />
+<img alt="../../_images/91f9d338a731ad07fe69e2f7dabcdf62b5115058f9202aa3b2bf5217f91fd2ca.png" src="../../_images/91f9d338a731ad07fe69e2f7dabcdf62b5115058f9202aa3b2bf5217f91fd2ca.png" />
+<img alt="../../_images/b4985b08130ea75650f3e50b217d10e78b1c2ada3a55f0f0edd55c1b8184fdf8.png" src="../../_images/b4985b08130ea75650f3e50b217d10e78b1c2ada3a55f0f0edd55c1b8184fdf8.png" />
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Figure size 1000x600 with 0 Axes&gt;
 </pre></div>
 </div>
